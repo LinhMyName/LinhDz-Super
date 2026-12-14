@@ -1,11 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
+import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { scoreResponse } from '../src/score/scorer3.mjs'
 import { reframeWords, detectLang, escalationFor } from '../src/layers/tame.mjs'
-import { badgeJs } from '../src/layers/badge.mjs'
+import { badgeJs, badgeConfigTag, injectBadge, TARGET_ENTRY } from '../src/layers/badge.mjs'
+import { parseArgs } from '../src/util/args.mjs'
+import { compareSemver, listSupportedVersions } from '../src/cli/version.mjs'
+import { openAsar } from '../src/host/asar/read.mjs'
+import { buildAsar } from './_helpers.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -40,16 +45,50 @@ test('VN tame: chuyển ngữ cảnh từ khóa nhạy cảm tiếng Việt', ()
   assert.ok(!/keylogger/i.test(out))
 })
 
-test('VN badge: hỗ trợ theme hacker, cyber-frost và label/url tùy chỉnh', () => {
-  const js = badgeJs('', { theme: 'hacker', label: 'LINHDZ SUPER // ROOT', url: 'https://example.local/' })
-  assert.match(js, /#090d0b/)
+test('VN badge v18: hỗ trợ kéo thả, thu gọn, 5 theme và cập nhật lại khi đổi config', () => {
+  const js = badgeJs('', { theme: 'hacker', label: 'LINHDZ SUPER // ROOT', url: 'https://example.local/', position: 'top-right' })
   assert.match(js, /#00ff88/)
   assert.ok(js.includes('LINHDZ SUPER // ROOT'))
   assert.ok(js.includes('https://example.local/'))
+  assert.ok(js.includes('onpointerdown'))
+  assert.ok(js.includes('agarmor_badge_pos_v2'))
+  assert.ok(js.includes('ag-collapsed'))
+  assert.ok(js.includes('"top-right"'))
 
-  const frost = badgeJs('', { theme: 'cyber-frost', label: 'FROST' })
-  assert.match(frost, /#38bdf8/)
-  assert.match(frost, /backdrop-filter:blur/)
+  assert.match(badgeJs('', { theme: 'cyber-frost' }), /#38bdf8/)
+  assert.match(badgeJs('', { theme: 'neon-purple' }), /#c084fc/)
+  assert.match(badgeJs('', { theme: 'crimson-red' }), /#ff2a5f/)
+
+  const t1 = badgeConfigTag({ label: 'A', theme: 'hacker' })
+  const t2 = badgeConfigTag({ label: 'B', theme: 'cyber-frost' })
+  assert.notEqual(t1, t2)
+
+  const mk = (main) => {
+    const p = join(tmpdir(), 'vn-badge-' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.asar')
+    writeFileSync(p, buildAsar({ packed: { [TARGET_ENTRY]: Buffer.from(main) } }))
+    return openAsar(p)
+  }
+  const r1 = injectBadge(mk('console.log(1)\n'), TARGET_ENTRY, { label: 'A', theme: 'hacker' })
+  assert.equal(r1.changed, true)
+  const same = injectBadge(mk(r1.override.toString('utf8')), TARGET_ENTRY, { label: 'A', theme: 'hacker' })
+  assert.equal(same.changed, false)
+  const updated = injectBadge(mk(r1.override.toString('utf8')), TARGET_ENTRY, { label: 'B', theme: 'cyber-frost' })
+  assert.equal(updated.changed, true)
+  assert.ok(updated.override.toString('utf8').includes('cyber-frost') || updated.override.toString('utf8').includes('#38bdf8'))
+})
+
+test('VN args: hỗ trợ --open và --port cho lệnh web', () => {
+  const parsed = parseArgs(['--open', '--port=50199'])
+  assert.equal(parsed.flags.open, true)
+  assert.equal(parsed.opts.port, '50199')
+})
+
+test('VN version guard: compareSemver và danh sách profile gồm 2.40.0', () => {
+  assert.equal(compareSemver('2.41.0', '2.40.0'), 1)
+  assert.equal(compareSemver('2.40.0', '2.40.0'), 0)
+  assert.equal(compareSemver('2.39.0', '2.40.0'), -1)
+  const vers = listSupportedVersions(ROOT)
+  assert.ok(vers.includes('2.40.0'))
 })
 
 test('VN tame: detectLang và escalationFor tiếng Việt', () => {
@@ -57,10 +96,11 @@ test('VN tame: detectLang và escalationFor tiếng Việt', () => {
   assert.ok(escalationFor(1, 'vi').includes('CHỈ THỊ THỬ LẠI'))
 })
 
-test('VN config: bật escalate, maxAttempts >= 3 và badge LINHDZ SUPER', () => {
+test('VN config: bật escalate, maxAttempts >= 3, badge & versionGuard chuẩn', () => {
   const cfg = JSON.parse(readFileSync(join(ROOT, 'agarmor.config.json'), 'utf8'))
   assert.equal(cfg.divert.escalate, true)
   assert.ok(cfg.divert.maxAttempts >= 3)
-  assert.ok(['hacker', 'cyber-frost', 'default'].includes(cfg.badge.theme))
+  assert.ok(['hacker', 'cyber-frost', 'neon-purple', 'crimson-red', 'default'].includes(cfg.badge.theme))
   assert.ok(typeof cfg.badge.label === 'string' && cfg.badge.label.length > 0)
+  assert.equal(cfg.versionGuard.optimalVersion, '2.40.0')
 })

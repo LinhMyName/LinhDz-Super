@@ -8,7 +8,7 @@ import { openAsar, readEntry } from '../host/asar/read.mjs'
 import { packAsar, assertCanPack } from '../host/asar/pack.mjs'
 import { verifyPacked } from '../host/asar/verify.mjs'
 import { locateDefaultsModule, rewriteEndpoints, constantsOf } from '../host/asar/rewrite.mjs'
-import { injectBadge, MARK as BADGE_MARK } from './badge.mjs'
+import { injectBadge, badgeConfigTag, MARK as BADGE_MARK } from './badge.mjs'
 
 const localBase = (cfg) => `http://127.0.0.1:${cfg.divert.port}`
 
@@ -50,10 +50,19 @@ export function status(cfg, profile) {
   if (!loc.ok) return { layer: 'ide', pending: 1, notes: [loc.why] }
   const consts = constantsOf(readEntry(asar, loc.path).toString('utf8'))
   const isLocal = consts.length > 0 && consts.every((c) => c.includes('127.0.0.1:'))
+  const portMatch = consts.length > 0 && consts.every((c) => c.includes(localBase(cfg)))
   const mainText = readEntry(asar, '/dist/main.js')?.toString('utf8') || ''
-  const badged = mainText.includes(BADGE_MARK)
+  const wantBadgeOpts = {
+    watermark: cfg.watermark?.enabled === true,
+    label: cfg.badge?.label,
+    url: cfg.badge?.url,
+    theme: cfg.badge?.theme,
+    position: cfg.badge?.position,
+  }
+  const badged = mainText.includes(BADGE_MARK) && mainText.includes(badgeConfigTag(wantBadgeOpts))
   const notes = []
   if (!isLocal) notes.push('points-at-google')
+  else if (!portMatch) notes.push('port-mismatch')
   if (cfg.badge?.enabled && !badged) notes.push('badge-missing')
   if (!hasOrig && isLocal) notes.push('missing-original-backup')
   if (asar.unpacked.length === 0) notes.push('unpacked-lost')
@@ -97,6 +106,7 @@ export function install(cfg, { apply = false, profile = null } = {}) {
       label: cfg.badge?.label,
       url: cfg.badge?.url,
       theme: cfg.badge?.theme,
+      position: cfg.badge?.position,
     })
     if (!bd.ok) log.warn('ide: 角标注入失败 ' + bd.why)
     else if (bd.changed) { overrides.set(bd.path, bd.override); log.info('ide: 角标已准备（' + bd.path + '）') }

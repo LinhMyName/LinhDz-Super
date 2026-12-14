@@ -32,7 +32,7 @@ function Show-Header {
   Write-Host '  | |  _  || |\  | | |  | | |_| |  _ <  / ___ \ V /  | |  | |  / /' -ForegroundColor DarkGreen
   Write-Host '  | |_| |_||_| \_| |_| |___\____|_| \_\/_/   \_\_/  |___| |_| /_/ |' -ForegroundColor DarkGreen
   Write-Host '  |                                                              |' -ForegroundColor Green
-  Write-Host '  |   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.2.0-VN   |' -ForegroundColor Cyan
+  Write-Host '  |   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.3.0-VN   |' -ForegroundColor Cyan
   Write-Host '  +==============================================================+' -ForegroundColor Green
   Write-Host ''
 }
@@ -80,8 +80,9 @@ $shape = $info.binary.shape
 $cov = [math]::Round(($info.binary.coverage * 100), 1)
 Write-Host ('  [OK] Antigravity v' + $info.version + ' | Binary Coverage: ' + $cov + '% (' + $shape + ')') -ForegroundColor Green
 
+# 2.5) Version Guard: tự động tạo profile cho bản mới, nếu vẫn không tương thích -> tự động hạ cấp về bản tối ưu!
 if ($shape -eq 'foreign' -or $cov -lt 85) {
-  Write-Host ('  [*] Phát hiện phiên bản Antigravity mới (v' + $info.version + ') chưa có profile — Đang tự động tạo profile & reanchor...') -ForegroundColor Yellow
+  Write-Host ('  [*] Phát hiện Antigravity v' + $info.version + ' chưa tương thích — Đang thử Auto-Profile & Reanchor...') -ForegroundColor Yellow
   $buildScript = Join-Path $Kit 'scripts\build-profile.mjs'
   if (Test-Path $buildScript) {
     & node $buildScript
@@ -92,10 +93,39 @@ if ($shape -eq 'foreign' -or $cov -lt 85) {
       if ($info2.binary) {
         $shape = $info2.binary.shape
         $cov = [math]::Round(($info2.binary.coverage * 100), 1)
-        Write-Host ('  [OK] Auto-Profile thành công: Coverage ' + $cov + '% (' + $shape + ')') -ForegroundColor Green
+        Write-Host ('  [OK] Auto-Profile: Coverage ' + $cov + '% (' + $shape + ')') -ForegroundColor Green
       }
     }
   }
+}
+
+if ($shape -eq 'foreign' -or $cov -lt 85) {
+  $vJson = & node $Cli version status --json 2>$null | Out-String
+  if ($vJson) {
+    $vInfo = $vJson | ConvertFrom-Json
+    if ($vInfo.needsDowngrade) {
+      Write-Host ''
+      Write-Host ('[!] Antigravity v' + $vInfo.currentVersion + ' cao hơn bản tối ưu v' + $vInfo.optimalVersion + ' và không đạt độ phủ anchor.') -ForegroundColor Yellow
+      if ($vInfo.goldenInstaller -or $vInfo.downloadUrl) {
+        Write-Host ('[*] Tự động hạ cấp Antigravity về đúng bản tối ưu v' + $vInfo.optimalVersion + '...') -ForegroundColor Cyan
+        & node $Cli version downgrade --apply
+        if ($LASTEXITCODE -eq 0) {
+          $probe3 = & node $Cli host probe --json 2>$null | Out-String
+          if ($probe3) {
+            $info = $probe3 | ConvertFrom-Json
+            $shape = $info.binary.shape
+            $cov = [math]::Round(($info.binary.coverage * 100), 1)
+            Write-Host ('  [OK] Sau hạ cấp: Antigravity v' + $info.version + ' | Coverage ' + $cov + '% (' + $shape + ')') -ForegroundColor Green
+          }
+        }
+      } else {
+        Write-Host ('    Chưa có bộ cài v' + $vInfo.optimalVersion + ' trong Golden Vault. Có thể tải và đặt vào %USERPROFILE%\.agarmor\installers\') -ForegroundColor Yellow
+      }
+    }
+  }
+} else {
+  # Đang ở phiên bản chuẩn -> âm thầm sao lưu Golden Installer (chỉ 1 lần) để dự phòng hạ cấp offline sau này
+  & node $Cli version snapshot 2>$null | Out-Null
 }
 
 if ($shape -eq 'foreign' -or $cov -lt 85) {

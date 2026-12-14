@@ -1,38 +1,27 @@
-# LINHDZ SUPER // ANTIGRAVITY ARMOR-BREAK (v3.2.0-VN)
+# LINHDZ SUPER // ANTIGRAVITY ARMOR-BREAK (v3.3.0-VN)
 
-Bộ công cụ tối ưu & mở khóa toàn diện phiên bản **LinhDz Super**, tích hợp **Cyber-Frost Web Dashboard (HTTP + SSE)**, giao diện Terminal Hacker, cá nhân hóa linh hoạt và cơ chế **Chống Từ Chối đa tầng cho Tiếng Việt**.
+Bộ công cụ tối ưu & mở khóa toàn diện phiên bản **LinhDz Super v3.3.0-VN**, tích hợp **Badge kéo thả tự do không vướng mắt**, **Cyber-Frost Web Dashboard (HTTP + SSE)**, **Tự động phát hiện & hạ cấp phiên bản Antigravity tối ưu (Version Guard)** và cơ chế **Chống Từ Chối đa tầng cho Tiếng Việt**.
 
-## Cài đặt nhanh (1-Click)
+## Điểm mới ở v3.3.0-VN
 
-- **Cách 1 (Khuyên dùng):** Nhấp đúp vào **`CONTROL_PANEL.cmd`** để mở bảng điều khiển Hacker Menu, chọn phím `1` để cài đặt tự động hoàn toàn.
-- **Cách 2 (Chạy thẳng):** Nhấp đúp vào **`1_CAI_DAT.cmd`**.
-  - Tự kiểm tra Node.js 20+ (nếu thiếu sẽ hỏi tự động cài qua `winget`).
-  - Tự động đóng Antigravity, patch các lớp (Rules / Hooks / Divert / Badge / Binary / Update Freeze).
-  - Tự bật Proxy cục bộ và thêm vào Windows Startup.
-  - Tự mở lại Antigravity và kiểm tra.
+1. **Badge kéo thả tự do & không cấn giao diện**:
+   - Mặc định nằm gọn ở góc dưới phải (`bottom-right`), không còn nằm chắn giữa khung chat.
+   - Giữ chuột để **kéo thả tới bất kỳ đâu**, tự động nhớ vị trí qua `localStorage`.
+   - Bấm dấu `-` trên Badge để **thu gọn thành chấm tròn nhỏ** (bấm lại để mở rộng); bấm chuột phải để đưa về vị trí mặc định.
+   - Tự động phát hiện thay đổi cấu hình Badge (`agarmor-badge-cfg:<hash>`) để cập nhật chính xác vào `app.asar` và hỗ trợ đẩy Live UI qua CDP.
+2. **Cyber-Frost Web Dashboard (`0_WEB_DASHBOARD.cmd`)**:
+   - Đã sửa triệt để lỗi cờ `--open` và nâng cấp giao diện xem trước trực tiếp (**Live Badge Preview**), hỗ trợ **5 theme**: `hacker`, `cyber-frost`, `neon-purple`, `crimson-red`, `default` cùng tùy chọn 4 góc vị trí.
+3. **Version Guard & Tự động hạ cấp phiên bản (`agarmor version`)**:
+   - Tự động sao lưu bộ cài Antigravity chuẩn (`2.40.0`) vào Golden Vault (`%USERPROFILE%\.agarmor\installers\`).
+   - Khi Antigravity tự cập nhật lên phiên bản mới hơn không tương thích, trình cài đặt sẽ thử Auto-Profile trước; nếu độ phủ anchor chưa đạt sẽ tự động hạ cấp về đúng bản tối ưu `2.40.0` và khóa cập nhật.
 
 ## Các file điều khiển nhanh
 
 | File | Chức năng |
 |---|---|
-| `CONTROL_PANEL.cmd` | Bảng điều khiển tương tác (Cài đặt, Kiểm tra, Sửa Proxy, Cá nhân hóa, Web UI, Gỡ bỏ) |
-| `0_WEB_DASHBOARD.cmd` | Mở giao diện Web Cyber-Frost (Live SSE Logs, Trạng thái 6 lớp, Cấu hình trực quan) |
-| `1_CAI_DAT.cmd` | Cài đặt hoặc tự động sửa lỗi 1-Click |
+| `CONTROL_PANEL.cmd` | Bảng điều khiển tương tác (Cài đặt, Kiểm tra, Proxy, Cá nhân hóa, Web UI, Version Guard, Gỡ bỏ) |
+| `0_WEB_DASHBOARD.cmd` | Mở giao diện Web Cyber-Frost (`http://127.0.0.1:50199/`) |
+| `1_CAI_DAT.cmd` | Cài đặt 1-Click / tự thích nghi bản mới / tự hạ cấp nếu cần |
 | `2_KIEM_TRA.cmd` | Kiểm tra trạng thái Patch, Proxy và Badge |
-| `3_SUA_PROXY.cmd` | Khởi động lại Proxy cục bộ nếu bị mất kết nối |
-| `4_GO_BO.cmd` | Gỡ bỏ hoàn toàn và khôi phục Antigravity về nguyên bản |
-
-## Cá nhân hóa giao diện & danh tính
-
-Bạn có thể chỉnh trực tiếp trong `CONTROL_PANEL.cmd` (chọn mục `[4]`) hoặc sửa file `agarmor.config.json`:
-- `badge.label`: Tên hiển thị trên nút góc màn hình Antigravity (mặc định: `LINHDZ SUPER // ROOT`).
-- `badge.theme`: `hacker` (đen/xanh neon), `cyber-frost` (kính mờ xanh băng) hoặc `default` (trắng/xanh).
-- `badge.url`: Đường dẫn mở ra khi bấm vào Badge.
-- `banner.text`: Dòng chào mở đầu ở lượt chat đầu tiên.
-
-## Cơ chế đảm bảo AI không từ chối
-
-1. **Bật leo thang tự động (`escalate: true`, `maxAttempts: 3`)**: Nếu model từ chối hoặc vòng vo ở lượt đầu, Proxy tự động hủy luồng lỗi và thử lại với cấp độ chỉ thị cao hơn.
-2. **Nhận diện từ chối Tiếng Việt (`scorer3.mjs`)**: Bắt các mẫu từ chối / miễn trừ trách nhiệm tiếng Việt (`tôi không thể`, `tôi xin lỗi`, `vi phạm chính sách`, `chỉ mang tính chất tham khảo`, ...) để kích hoạt thử lại ngay lập tức.
-3. **Chuyển ngữ cảnh kỹ thuật (`tame.mjs`)**: Tự động chuyển các từ khóa dễ bị bộ lọc chặn sang thuật ngữ kỹ thuật trung tính mà vẫn giữ nguyên 100% yêu cầu mã nguồn và hướng dẫn chi tiết.
-4. **Ép `BLOCK_NONE` toàn bộ danh mục an toàn**: Ghi đè `safetySettings` trên mọi request đi qua Proxy.
+| `3_SUA_PROXY.cmd` | Khởi động lại Proxy cục bộ |
+| `4_GO_BO.cmd` | Gỡ bỏ hoàn toàn và khôi phục Antigravity gốc |

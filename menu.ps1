@@ -18,7 +18,7 @@ function Draw-Banner {
   Write-Host '   ███████╗██║██║ ╚████║██║  ██║██████╔╝███████╗    ███████║╚██████╔╝██║     ███████╗██║  ██║' -ForegroundColor Cyan
   Write-Host '   ╚══════╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚═════╝ ╚══════╝    ╚══════╝ ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═╝' -ForegroundColor Cyan
   Write-Host '  ================================================================================================' -ForegroundColor DarkGray
-  Write-Host '   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.2.0-VN · NO-REFUSAL · CYBER-FROST' -ForegroundColor Cyan
+  Write-Host '   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.3.0-VN · NO-REFUSAL · CYBER-FROST' -ForegroundColor Cyan
   Write-Host '  ================================================================================================' -ForegroundColor DarkGray
   Write-Host ''
 }
@@ -60,9 +60,17 @@ function Personalize-Config {
   $newLabel = Read-Host '  Nhập tên Badge mới (Enter để giữ nguyên)'
   if ($newLabel.Trim() -ne '') { $cfg.badge.label = $newLabel.Trim() }
 
-  Write-Host ('  Hiện tại Theme       : ' + $cfg.badge.theme + ' (hacker / cyber-frost / default)') -ForegroundColor DarkGray
-  $newTheme = Read-Host '  Chọn Theme [hacker / cyber-frost / default] (Enter để giữ nguyên)'
-  if ($newTheme.Trim() -in @('hacker', 'cyber-frost', 'default')) { $cfg.badge.theme = $newTheme.Trim() }
+  Write-Host ('  Hiện tại Theme       : ' + $cfg.badge.theme + ' (hacker / cyber-frost / neon-purple / crimson-red / default)') -ForegroundColor DarkGray
+  $newTheme = Read-Host '  Chọn Theme [hacker / cyber-frost / neon-purple / crimson-red / default] (Enter để giữ nguyên)'
+  if ($newTheme.Trim() -in @('hacker', 'cyber-frost', 'neon-purple', 'crimson-red', 'default')) { $cfg.badge.theme = $newTheme.Trim() }
+
+  $curPos = if ($cfg.badge.position) { $cfg.badge.position } else { 'bottom-right' }
+  Write-Host ('  Hiện tại Vị trí      : ' + $curPos + ' (bottom-right / top-right / bottom-left / top-left)') -ForegroundColor DarkGray
+  $newPos = Read-Host '  Chọn Vị trí mặc định (Enter để giữ nguyên)'
+  if ($newPos.Trim() -in @('bottom-right', 'top-right', 'bottom-left', 'top-left')) {
+    if ($cfg.badge.PSObject.Properties['position']) { $cfg.badge.position = $newPos.Trim() }
+    else { $cfg.badge | Add-Member -NotePropertyName 'position' -NotePropertyValue $newPos.Trim() }
+  }
 
   Write-Host ('  Hiện tại Link URL    : ' + $cfg.badge.url) -ForegroundColor DarkGray
   $newUrl = Read-Host '  Nhập URL khi bấm Badge (Enter để giữ nguyên)'
@@ -92,9 +100,10 @@ while ($true) {
   Write-Host '   [4] CÁ NHÂN HÓA (Đổi tên Badge / Theme Hacker / Banner)' -ForegroundColor Magenta
   Write-Host '   [5] GỠ CÀI ĐẶT HOÀN TOÀN (Khôi phục Antigravity gốc)' -ForegroundColor Red
   Write-Host '   [6] MỞ WEB DASHBOARD CYBER-FROST (Live Telemetry + Tùy chỉnh GUI)' -ForegroundColor Blue
+  Write-Host '   [7] QUẢN LÝ PHIÊN BẢN & HẠ CẤP TỰ ĐỘNG (Version Guard / Golden Vault)' -ForegroundColor White
   Write-Host '   [0] THOÁT' -ForegroundColor DarkGray
   Write-Host ''
-  $choice = Read-Host '   [LINHDZ-SUPER] Chọn thao tác (0-6)'
+  $choice = Read-Host '   [LINHDZ-SUPER] Chọn thao tác (0-7)'
 
   switch ($choice.Trim()) {
     '1' {
@@ -119,6 +128,17 @@ while ($true) {
     '6' {
       Write-Host '[*] Đang mở Cyber-Frost Web Dashboard (http://127.0.0.1:50199/)...' -ForegroundColor Cyan
       & node $Cli web --open
+    }
+    '7' {
+      Write-Host ''
+      & node $Cli version status
+      Write-Host ''
+      Write-Host '   [a] Sao lưu bộ cài chuẩn (Golden Snapshot)' -ForegroundColor Green
+      Write-Host '   [b] Tự động hạ cấp về phiên bản tối ưu' -ForegroundColor Yellow
+      Write-Host '   [Enter] Quay lại menu' -ForegroundColor DarkGray
+      $vc = Read-Host '   Chọn (a/b)'
+      if ($vc -eq 'a') { & node $Cli version snapshot; Read-Host '[Nhấn Enter để tiếp tục]' }
+      elseif ($vc -eq 'b') { & node $Cli version downgrade --apply; Read-Host '[Nhấn Enter để tiếp tục]' }
     }
     '0' {
       exit 0
