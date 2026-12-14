@@ -18,7 +18,7 @@ function Draw-Banner {
   Write-Host '   ███████╗██║██║ ╚████║██║  ██║██████╔╝███████╗    ███████║╚██████╔╝██║     ███████╗██║  ██║' -ForegroundColor Cyan
   Write-Host '   ╚══════╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚═════╝ ╚══════╝    ╚══════╝ ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═╝' -ForegroundColor Cyan
   Write-Host '  ================================================================================================' -ForegroundColor DarkGray
-  Write-Host '   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.1.1-VN · NO-REFUSAL · CYBER-FROST' -ForegroundColor Cyan
+  Write-Host '   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.2.0-VN · NO-REFUSAL · CYBER-FROST' -ForegroundColor Cyan
   Write-Host '  ================================================================================================' -ForegroundColor DarkGray
   Write-Host ''
 }

@@ -1,4 +1,4 @@
-# LINHDZ SUPER // ANTIGRAVITY ARMOR-BREAK (v3.1.1-VN)
+# LINHDZ SUPER // ANTIGRAVITY ARMOR-BREAK (v3.2.0-VN)
 
 Bộ công cụ tối ưu & mở khóa toàn diện phiên bản **LinhDz Super**, tích hợp **Cyber-Frost Web Dashboard (HTTP + SSE)**, giao diện Terminal Hacker, cá nhân hóa linh hoạt và cơ chế **Chống Từ Chối đa tầng cho Tiếng Việt**.
 

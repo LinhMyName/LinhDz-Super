@@ -11,7 +11,7 @@ async function main(argv) {
   const cmd = argv[0]
   const { flags, opts, rest } = parseArgs(argv.slice(1))
   if (!cmd || flags.help) { log.raw(USAGE); return EXIT.OK }
-  if (flags.version) { log.raw('agarmor 0.1.0'); return EXIT.OK }
+  if (flags.version) { log.raw('LinhDz Super (agarmor) v3.2.0-VN'); return EXIT.OK }
 
   const cfg = loadConfig()
   installCrashGuards(cfg, cmd)

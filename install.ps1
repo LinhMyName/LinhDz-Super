@@ -32,7 +32,7 @@ function Show-Header {
   Write-Host '  | |  _  || |\  | | |  | | |_| |  _ <  / ___ \ V /  | |  | |  / /' -ForegroundColor DarkGreen
   Write-Host '  | |_| |_||_| \_| |_| |___\____|_| \_\/_/   \_\_/  |___| |_| /_/ |' -ForegroundColor DarkGreen
   Write-Host '  |                                                              |' -ForegroundColor Green
-  Write-Host '  |   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.1.1-VN   |' -ForegroundColor Cyan
+  Write-Host '  |   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.2.0-VN   |' -ForegroundColor Cyan
   Write-Host '  +==============================================================+' -ForegroundColor Green
   Write-Host ''
 }
@@ -79,6 +79,24 @@ if (-not $info.version) { Fail 'Không tìm thấy thư mục cài đặt Antigr
 $shape = $info.binary.shape
 $cov = [math]::Round(($info.binary.coverage * 100), 1)
 Write-Host ('  [OK] Antigravity v' + $info.version + ' | Binary Coverage: ' + $cov + '% (' + $shape + ')') -ForegroundColor Green
+
+if ($shape -eq 'foreign' -or $cov -lt 85) {
+  Write-Host ('  [*] Phát hiện phiên bản Antigravity mới (v' + $info.version + ') chưa có profile — Đang tự động tạo profile & reanchor...') -ForegroundColor Yellow
+  $buildScript = Join-Path $Kit 'scripts\build-profile.mjs'
+  if (Test-Path $buildScript) {
+    & node $buildScript
+    & node $Cli reanchor --accept-all --apply 2>$null | Out-Null
+    $probe2 = & node $Cli host probe --json 2>$null | Out-String
+    if ($probe2) {
+      $info2 = $probe2 | ConvertFrom-Json
+      if ($info2.binary) {
+        $shape = $info2.binary.shape
+        $cov = [math]::Round(($info2.binary.coverage * 100), 1)
+        Write-Host ('  [OK] Auto-Profile thành công: Coverage ' + $cov + '% (' + $shape + ')') -ForegroundColor Green
+      }
+    }
+  }
+}
 
 if ($shape -eq 'foreign' -or $cov -lt 85) {
   Write-Host ''

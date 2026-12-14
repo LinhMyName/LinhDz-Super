@@ -58,7 +58,7 @@ const HTML = `<!DOCTYPE html>
   <div class="hdr">
     <div>
       <div class="title">LINHDZ SUPER // CYBER-FROST COMMAND CENTER</div>
-      <div class="sub">ANTIGRAVITY ARMOR-BREAK v3.1.1-VN · NO-REFUSAL ENGINE · LIVE SSE</div>
+      <div class="sub">ANTIGRAVITY ARMOR-BREAK v3.2.0-VN · NO-REFUSAL ENGINE · LIVE SSE</div>
     </div>
     <div class="pill"><span id="proxyDot" class="dot"></span><span id="proxyText">CHECKING PROXY...</span></div>
   </div>
