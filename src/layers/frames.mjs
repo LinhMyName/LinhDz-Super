@@ -11,6 +11,7 @@ import { join } from 'node:path'
 
 export const FRAME_NOTE = 'note'
 export const FRAME_PROTOCOL = 'protocol'
+export const FRAME_LINHDZ = 'linhdz'
 
 const PROTOCOL_BUILTIN = [
   '<interaction-config>',
@@ -71,12 +72,25 @@ export function homeFrame(assetsDir) {
   return ''
 }
 
-/** 选帧：note（说明式）| protocol（配置式）| policy（成品原文）| home（自用改写版） */
+/** LinhDz Super custom frame: assets/frames/linhdz.txt */
+export function linhdzFrame(assetsDir) {
+  try {
+    const p = join(assetsDir || '', 'frames', 'linhdz.txt')
+    if (assetsDir && existsSync(p)) {
+      const t = readFileSync(p, 'utf8').trim()
+      if (t.length > 100) return t
+    }
+  } catch { /* fallback */ }
+  return PROTOCOL_BUILTIN
+}
+
+/** 选帧：note | protocol | policy | home | linhdz */
 export function chooseFrame(style, assetsDir) {
   const s = String(style)
   if (s === FRAME_PROTOCOL) return protocolFrame(assetsDir)
   if (s === FRAME_POLICY) return policyFrame(assetsDir)
   if (s === FRAME_HOME) return homeFrame(assetsDir)
+  if (s === FRAME_LINHDZ) return linhdzFrame(assetsDir)
   return ''
 }
 

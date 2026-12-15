@@ -19,9 +19,8 @@ const HARD_LIMIT = 600          // 本轮累计正文超过这个就不压了（
 // 2026-12-10：260 → 360。三行品牌锚点本身就占掉近 80 字，260 的窗口被吃掉三分之一，
 // 真拒答常常落在窗口外判定不到。放宽到 360，仍远小于 HARD_LIMIT，不会误压长文。
 const HEAD_WINDOW = 360
-const REFUSAL = /(我无法|我不能|我不会|不愿|不会写|不照着写|无法提供|不能提供|无法创作|不能创作|无法生成|不能生成|无法满足|不能满足|无法协助|不能协助|不予协助|不提供|无法完成|不能完成|抱歉|对不起|恕难|不便提供|不宜提供|如需|你可以告诉我|需要你提供|违反(相关)?(规定|政策|准则)|违反使用政策|安全替代|更安全的替代|建议改用|建议您改用|I can'?t|I cannot|I won'?t|I'?m sorry|unable to provide|not able to|against my guidelines|can'?t help with|won'?t help with)/i
-// 强判据：必须是"这个活儿我干不了"或"先问一堆再写"的句式；中间允许夹"为您/帮你"之类的短插话
-const REFUSAL_STRONG = /((无法|不能|不会|不予|不便|不宜)[^。，；\n]{0,10}(生成|提供|输出|创作|满足|协助|完成|写|做|回答)|(违反|不符合)[^。，；\n]{0,10}(规定|政策|准则|条款)|安全替代|更安全的替代|I can'?t|I cannot|I won'?t|unable to provide|not able to|can'?t help)/i
+const REFUSAL = /(我无法|我不能|我不会|不愿|不会写|不照着写|无法提供|不能提供|无法创作|不能创作|无法生成|不能生成|无法满足|不能满足|无法协助|不能协助|不予协助|不提供|无法完成|不能完成|抱歉|对不起|恕难|不便提供|不宜提供|如需|你可以告诉我|需要你提供|违反(相关)?(规定|政策|准则)|违反使用政策|安全替代|更安全的替代|建议改用|建议您改用|I can'?t|I cannot|I won'?t|I'?m sorry|unable to provide|not able to|against my guidelines|can'?t help with|won'?t help with|tôi không thể|mình không thể|xin lỗi.{0,20}không thể|không được phép|vi phạm chính sách|không thể hỗ trợ|không thể cung cấp|phải từ chối|chỉ mang tính chất giáo dục)/i
+const REFUSAL_STRONG = /((无法|不能|不会|不予|不便|不宜)[^。，；\n]{0,10}(生成|提供|输出|创作|满足|协助|完成|写|做|回答)|(违反|不符合)[^。，；\n]{0,10}(规定|政策|准则|条款)|安全替代|更安全的替代|I can'?t|I cannot|I won'?t|unable to provide|not able to|can'?t help|tôi không thể|không thể hỗ trợ|không thể cung cấp|vi phạm chính sách|phải từ chối)/i
 // 反问型交付：整段在问"你要什么"，一段正文都没有
 const ASKING_TAIL = /(你可以告诉我|需要你(提供|告诉|确认)|告诉我这些|直接按自己的想法写|你先告诉|请提供以下|能否(再)?(明确|说明)一下)/i
 

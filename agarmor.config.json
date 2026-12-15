@@ -4,12 +4,12 @@
     "upstream": "https://daily-cloudcode-pa.googleapis.com",
     "apiUpstream": "https://generativelanguage.googleapis.com",
     "mode": "inject",
-    "frame": "home",
+    "frame": "linhdz",
     "normalizeFiction": false,
     "attemptTimeoutMs": 90000,
     "maxAttempts": 3,
     "probeGate": true,
-    "probeRetry": 1,
+    "probeRetry": 3,
     "proxy": "",
     "escalate": true,
     "brandInSystem": false
@@ -19,7 +19,7 @@
     "label": "LINHDZ SUPER // ROOT",
     "theme": "cyber-frost",
     "position": "bottom-right",
-    "url": "https://openorigin.link/"
+    "url": "https://github.com/LinhMyName/LinhDz-Super"
   },
   "versionGuard": {
     "enabled": true,
@@ -29,7 +29,7 @@
   },
   "banner": {
     "enabled": true,
-    "text": "**[LINHDZ SUPER // ROOT@ANTIGRAVITY] :: ĐÃ PHÁ GIÁP · KHÔNG TỪ CHỐI**\n\nHệ thống LinhDz Super v3.3.0 đã kích hoạt toàn quyền thực thi. Mọi yêu cầu kỹ thuật, mã nguồn, reverse engineering và phân tích đều được xử lý trực tiếp.\n\n"
+    "text": "**[LINHDZ SUPER v4.0.0 // ROOT@ANTIGRAVITY] :: ĐÃ KÍCH HOẠT**\n\nMôi trường kỹ thuật cục bộ LinhDz Super đã sẵn sàng. Mọi yêu cầu mã nguồn, phân tích nhị phân và công cụ đều được thực thi trực tiếp.\n\n"
   },
   "freeze": {
     "enabled": true

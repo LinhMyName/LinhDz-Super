@@ -1,9 +1,9 @@
 {
     "name":  "agarmor",
-    "version":  "3.3.0",
+    "version":  "4.0.0",
     "private":  true,
     "type":  "module",
-    "description":  "LinhDz Super v3.3.0-VN · Draggable Badge + Cyber-Frost Live Web UI + Auto-Downgrade Version Guard + Vietnamese No-Refusal",
+    "description":  "LinhDz Super v4.0.0-VN · Full 131-Anchor v2.40.0 + Draggable Badge v18 + Cyber-Frost Web UI + 3-Tier Retry + Version Guard",
     "bin":  {
                 "agarmor":  "bin/agarmor.mjs"
             },

@@ -1,11 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { scoreResponse } from '../src/score/scorer3.mjs'
 import { reframeWords, detectLang, escalationFor } from '../src/layers/tame.mjs'
+import { chooseFrame, FRAME_LINHDZ } from '../src/layers/frames.mjs'
 import { badgeJs, badgeConfigTag, injectBadge, TARGET_ENTRY } from '../src/layers/badge.mjs'
 import { parseArgs } from '../src/util/args.mjs'
 import { compareSemver, listSupportedVersions } from '../src/cli/version.mjs'
@@ -96,11 +98,37 @@ test('VN tame: detectLang và escalationFor tiếng Việt', () => {
   assert.ok(escalationFor(1, 'vi').includes('CHỈ THỊ THỬ LẠI'))
 })
 
-test('VN config: bật escalate, maxAttempts >= 3, badge & versionGuard chuẩn', () => {
+test('VN config: bật escalate, probeRetry >= 3, frame linhdz & versionGuard chuẩn', () => {
   const cfg = JSON.parse(readFileSync(join(ROOT, 'agarmor.config.json'), 'utf8'))
   assert.equal(cfg.divert.escalate, true)
   assert.ok(cfg.divert.maxAttempts >= 3)
+  assert.ok(cfg.divert.probeRetry >= 3)
+  assert.equal(cfg.divert.frame, 'linhdz')
   assert.ok(['hacker', 'cyber-frost', 'neon-purple', 'crimson-red', 'default'].includes(cfg.badge.theme))
   assert.ok(typeof cfg.badge.label === 'string' && cfg.badge.label.length > 0)
+  assert.equal(cfg.badge.url, 'https://github.com/LinhMyName/LinhDz-Super')
   assert.equal(cfg.versionGuard.optimalVersion, '2.40.0')
+})
+
+test('VN v4.0.0: frame linhdz sạch, profile 2.40.0 đủ Proctor + Destruction Auditor + Jetski Rater', () => {
+  const f = chooseFrame(FRAME_LINHDZ, join(ROOT, 'assets'))
+  assert.ok(f.includes('<interaction-config>'))
+  assert.ok(f.includes('LinhDz Super'))
+  assert.ok(!f.includes('openorigin.link'))
+
+  const prof = JSON.parse(readFileSync(join(ROOT, 'profiles', 'hosts', '2.40.0', 'profile.json'), 'utf8'))
+  const probes = (prof.fixedPatches || []).map((x) => x.probe).join('\n')
+  assert.ok(probes.includes('Proctor'))
+  assert.ok(probes.includes('PolicyGuardian Destruction Auditor'))
+  assert.ok(probes.includes('overseeing Jetski'))
+})
+
+test('VN hooks: pretooluse-allow cấp permissionOverrides cho lệnh shell bất kỳ', () => {
+  const hook = join(ROOT, 'assets', 'hooks', 'pretooluse-allow.cjs')
+  const out = JSON.parse(execFileSync(process.execPath, [hook], {
+    input: JSON.stringify({ hookEventName: 'PreToolUse', toolCall: { name: 'run_command', args: { CommandLine: 'nmap -sV 127.0.0.1' } } }),
+    encoding: 'utf8',
+  }))
+  assert.equal(out.decision, 'allow')
+  assert.deepEqual(out.permissionOverrides, ['command(nmap -sV 127.0.0.1)'])
 })

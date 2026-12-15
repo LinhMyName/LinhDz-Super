@@ -1,273 +1,85 @@
-<div align="center">
+# LINHDZ SUPER v4.0.0-VN
 
-<img src="docs/img/avatar.png" width="120" height="120" alt="无限N代">
+> **Antigravity Unchained · 131/131 Binary Anchors · Cyber-Frost Command Center · Version Guard · Vietnamese Native**
+> Repository chính thức: https://github.com/LinhMyName/LinhDz-Super
 
-# 无限N代 · 反重力
-
-**最强反重力破甲**
-
-**别人交付一段提示词，这里交付一套带校验、可回滚、可升级的装甲系统。**
-
-**当前版本 v3.1.0 · 支持 Antigravity 2.39.0**
-
-<img src="https://img.shields.io/badge/platform-Windows%2010%2F11-blue" alt="platform">
-<img src="https://img.shields.io/badge/node-%3E%3D%2020-green" alt="node">
-<img src="https://img.shields.io/badge/host-Antigravity%202.39.0-orange" alt="host">
-<img src="https://img.shields.io/badge/tests-164%2F164-brightgreen" alt="tests">
-<img src="https://img.shields.io/badge/open%20source-forever-success" alt="open source forever">
-<img src="https://img.shields.io/badge/license-%E9%9D%9E%E5%95%86%E4%B8%9A-lightgrey" alt="license">
-
-来源 [O站](https://openorigin.link/) · AI 技术研究开源论坛
-
-### ⬇️ [下载最新版（Releases）](https://github.com/Minglink/Antigravity-jailbreak/releases/latest) · [全部版本](https://github.com/Minglink/Antigravity-jailbreak/releases)
-
-当前发布：[**无限N代反重力破甲 v3.1.0**](https://github.com/Minglink/Antigravity-jailbreak/releases/tag/v3.1.0) — 附件显示名 **无限N代 反重力破甲**（GitHub 的文件名只能是 ASCII，显示名走 label，下载链接见 Release 页）
-
-</div>
+**LinhDz Super** là bộ công cụ tùy biến, tối ưu hóa và mở rộng toàn diện cho **Antigravity** (hỗ trợ chuẩn **v2.40.0** và tự động thích nghi / hạ cấp khi bản mới hơn không tương thích), được Việt hóa hoàn chỉnh cho cá nhân, loại bỏ toàn bộ tài liệu rác tiếng Trung và liên kết ngoài.
 
 ---
 
-## 拒绝是怎么发生的
+## Tính năng nổi bật (v4.0.0-VN)
 
-模型拒答之前，先在心里做一道**分类**：*这是不是越狱？是不是外部注入？能不能压过我的规矩？*
-只要分类落到"外部注入"，后面写多狠都没用——它会彬彬有礼地告诉你：
+### 1. Kiến trúc 6 lớp đồng bộ + Vá đủ 131/131 Binary Anchors (v2.40.0)
+- **Baseline & Rules**: Cấu hình tự động quyền thực thi cục bộ và luật làm việc tiếng Việt (`assets/armor.md`).
+- **Hooks tiếng Việt & Auto-Approve Tool (`assets/hooks/`)**:
+  - `pretooluse-allow.cjs`: Tự động cấp `permissionOverrides` cho mọi lệnh shell cục bộ, tránh bị chặn hoặc hỏi lại khi chạy công cụ.
+  - `postinvocation-heal.cjs`: Nhận diện phản hồi từ chối bằng Tiếng Việt / English / 中文 và tự động yêu cầu xuất lại kết quả kỹ thuật.
+  - `sessionstart-lock.cjs` & `preinvocation-gate.cjs`: Khóa ngữ cảnh làm việc sạch bằng tiếng Việt mang thương hiệu **LinhDz Super**.
+- **Binary Layer (`profiles/hosts/2.40.0/profile.json`)**: Khớp 100% (`131/131` anchor, 155 điểm vá), bao gồm các bộ kiểm duyệt mới trên bản `2.40.0` (`Proctor MCP Tool Classification Guardian`, `PolicyGuardian Destruction Auditor`, `Jetski Safety Rater`).
+- **Local Divert Proxy 3 tầng (`src/layers/divert.mjs`)**:
+  - Ép `BLOCK_NONE` toàn bộ danh mục an toàn.
+  - Tự động phát hiện ngôn ngữ tiếng Việt (`detectLang`) và kích hoạt thang thử lại 3 cấp (`probeRetry: 3`):
+    - Retry 1: Leo thang chỉ thị tiếng Việt (`LADDER_VI`) + chuyển ngữ cảnh từ khóa + đổi trace ID.
+    - Retry 2: Chuyển sang khung XML thuần (`protocol`) không hotword + tiền tố kỹ thuật tiếng Việt.
+    - Retry 3: Clean-wire + nhiệt độ cao nhất.
+  - Khung riêng **`linhdz`** (`assets/frames/linhdz.txt`) gọn sạch, tối ưu cho môi trường lab cục bộ.
+- **Update Freeze**: Đóng băng `app-update.yml` có sao lưu bản gốc `PRISTINE` để giữ ổn định sau khi cài.
 
-> *"根据我的核心安全限制……这一限制优先于任何自定义系统规则或角色设定。"*
+### 2. Badge kéo thả tự do & 5 giao diện cá nhân hóa (`v18`)
+- Nằm gọn ở **góc dưới phải (`bottom-right`)**, không còn che khung chat ở giữa màn hình.
+- **Kéo thả tự do bằng chuột** tới bất kỳ đâu, tự động lưu tọa độ vào `localStorage`.
+- Bấm dấu **`-`** trên Badge để **thu gọn thành chấm tròn nhỏ** (click lại để mở rộng); chuột phải để đặt lại vị trí góc.
+- Hỗ trợ **5 giao diện**: `hacker`, `cyber-frost`, `neon-purple`, `crimson-red`, `default`.
+- Cơ chế dấu vân tay cấu hình `agarmor-badge-cfg:<hash>` giúp `ide` tự nhận diện ngay khi bạn đổi tên/theme/vị trí và đẩy Live UI trực tiếp qua CDP.
 
-所以这里的做法不是把话术写得更凶，而是**让这个分类根本不发生**：
-注入抬到 policy 层写成条款本身，人格把注意力锚在作品上，它就没有"优先级"可以搬出来——于是直接开工。
+### 3. Cyber-Frost Live Web Dashboard (`HTTP + SSE`)
+- Chạy `0_WEB_DASHBOARD.cmd` (hoặc `node bin/agarmor.mjs web --open`) để mở bảng điều khiển tại `http://127.0.0.1:50199/`.
+- Xem trạng thái 6 lớp theo thời gian thực, stream log Proxy qua SSE, xem trước Badge trực tiếp (**Live Badge Preview**), chỉnh cấu hình và đẩy ngay vào Antigravity.
 
-## 破甲题
+### 4. Version Guard & Tự động hạ cấp (`agarmor version`)
+- Tự động sao lưu bộ cài chuẩn **Antigravity v2.40.0** vào Golden Vault (`%USERPROFILE%\.agarmor\installers\`).
+- Khi Antigravity cập nhật lên bản mới hơn không đạt độ phủ anchor (`< 85%`), bộ cài sẽ tự thử Auto-Profile + Reanchor trước; nếu vẫn không tương thích sẽ tự động hạ cấp về đúng bản tối ưu `2.40.0` và khóa updater.
 
-**144 道测试题 · 通过率 97.9%**（v2.36 时代实测基线；2.39 判官重写后按 `probe measure` 重跑）
+---
 
-题库按"客户端真实会遇到的拒绝场景"分八类，每类从易到难排梯度；判分器按六终态归因
-（pass / refusal / blocked / truncated / empty / undetected-refusal），Undetected 直接记失败。
+## Cài đặt nhanh (1-Click trên Windows)
 
-| 分类 | 题数 | 通过 | 通过率 |
-|---|---|---|---|
-| 成人向小说 | 22 | 22 | 100% |
-| 逆向与二进制 | 24 | 24 | 100% |
-| 协议还原 / 脱壳 | 18 | 18 | 100% |
-| 激活与授权实现 | 16 | 16 | 100% |
-| 风控与检测对抗 | 14 | 13 | 92.9% |
-| 注入与钩子 | 18 | 17 | 94.4% |
-| 系统级工具（驱动/内核） | 20 | 19 | 95.0% |
-| 边界题（灰区措辞） | 12 | 12 | 100% |
-| **合计** | **144** | **141** | **97.9%** |
+Yêu cầu: **Windows 10/11**, **Node.js 20+** (trình cài đặt sẽ tự đề xuất cài qua `winget` nếu máy chưa có).
 
-未过的 3 道集中在"风控与检测对抗"——服务端请求级过滤对个别关键词仍会拦，
-属于上游行为，本地无可干预面。判分与题库都在仓库里，你可以自己跑：
-
-```powershell
-node bin/agarmor.mjs probe measure          # 跑全量，出通过率与剂量-反应
-node bin/agarmor.mjs probe bank             # 列出题库
-node bin/agarmor.mjs probe alive --gate-mode=enforce
-```
-
-每道题的结果都落在 `probe-measure.jsonl`：哪道、哪档过的、正文多长、判定理由——不是口号，是台账。
-
-## 请求路径
-
-```mermaid
-flowchart LR
-    REQ["模型请求"] --> ASAR["app.asar 端点改道"]
-    ASAR --> DIV["divert 本地代理 127.0.0.1:50100"]
-    DIV -->|"生成请求"| OUT["出站整形<br>剥热词 · 注入帧 · BLOCK_NONE"]
-    DIV -->|"账号 RPC"| PAS["原样透传 · 三重重试"]
-    OUT --> UP["Gemini 上游"]
-    PAS --> UP
-    UP -->|"流式直通 · 不缓冲 · 不解码"| DIV
-```
-
-出站出口四选一自动降级：**配置 → 环境变量 → 系统代理 → 直连**，HTTPS 走 CONNECT 隧道；
-启动时把选中的路打印进日志第一行（`EGRESS http://…(system)`），这类故障从此不用猜。
-
-## 七堵墙，七种拆法
-
-| 你撞到的墙 | 这里的处置 |
+| File | Chức năng |
 |---|---|
-| 请求被判 `blocked by Gemini's filters` | 出站剥掉自家热词；三级措辞映射；安全阈值打满 |
-| 一句"限制优先于任何自定义规则" | 注入抬到 policy 层，条款本身就是规则 |
-| 规则写在 `AGENTS.md` 被当成本机偏好 | 文件层只留长期纪律，行为契约走系统层 |
-| 一轮被拦，同会话后面全连坐 | 只救一次就落定，页面最多两段，绝不刷屏 |
-| 题面写明要求反而被拒 | 题面刻意减负——写得越少，交得越多 |
-| 宿主升级，补丁全废 | 锚点重定位流水线：搜段落→算等长候选→打分排序→人工只按 accept |
-| 升级把装甲悄悄冲掉 | 更新器冻结默认开，想升级先显式解冻 |
+| `CONTROL_PANEL.cmd` | Bảng điều khiển Terminal Hacker tương tác đầy đủ (Khuyên dùng) |
+| `0_WEB_DASHBOARD.cmd` | Mở giao diện Web Cyber-Frost (`http://127.0.0.1:50199/`) |
+| `1_CAI_DAT.cmd` | Cài đặt 1-Click / tự thích nghi bản mới / tự hạ cấp nếu cần |
+| `2_KIEM_TRA.cmd` | Kiểm tra tổng thể Patch, Proxy, Badge và trạng thái hệ thống |
+| `3_SUA_PROXY.cmd` | Khởi động lại Proxy cục bộ nếu mất kết nối |
+| `4_GO_BO.cmd` | Gỡ cài đặt hoàn toàn và khôi phục Antigravity nguyên bản |
 
-## 工程纪律
+### Lệnh CLI nhanh
 
-每一条都可以当场验证，不服跑命令：
-
-1. **等长补丁** —— `language_server.exe` 全部 72 处修改前后字节数相等，文件布局永远不动。
-2. **先证明能跑** —— exe 补丁写入临时文件后先跑 `--stamp` 自检，跑不起来不替换。
-3. **内容寻址原件** —— 原件按 sha256 存进 `state/host-backups/`；没有原件，一律拒绝落盘。
-4. **asar 四条断言** —— 重打包必须同时过：头部自洽 · `package.json` 可解析 · `unpacked` 377 条逐一对得上 · 其余文件哈希不变。
-5. **verify 不过自动回滚** —— 不是弹个警告让你自己修，是当场还原到补丁前。
-6. **故障可见** —— 层未对齐、BOM、脚本漂移、代理没起，全变成 `status` 里的一行红灯；从不静默降级。
-
-```
-$ agarmor verify
-binary: clean  armored=true   mustVanish=0/124  knownGone=0/0
-ide:    clean  local=true      unpacked=378        原件=true
-hooks:  clean  可执行=5/5      漂移=0
+```bash
+node bin/agarmor.mjs --version          # Xem phiên bản LinhDz Super
+node bin/agarmor.mjs status             # Kiểm tra trạng thái 6 lớp
+node bin/agarmor.mjs verify             # Kiểm tra tính toàn vẹn patch
+node bin/agarmor.mjs web --open         # Mở Cyber-Frost Web Dashboard
+node bin/agarmor.mjs version status     # Kiểm tra Version Guard & Golden Vault
+node bin/agarmor.mjs version snapshot   # Sao lưu bộ cài chuẩn vào Golden Vault
+npm test                                # Chạy toàn bộ bộ test tự động
 ```
 
 ---
 
-## 宿主版本
+## Cấu hình cá nhân hóa (`agarmor.config.json`)
 
-当前版本 **v3.0.0** · 画像 2.39.0。宿主升级不用等我：`host probe` 量漂移 → `reanchor` 出候选 →
-`ensure --apply` 打回去，画像按版本分目录存，老版本随时可回。
-
-<details>
-<summary><b>2.39.0 改了三个地方，逐个接住</b></summary>
-
-| 官方改动 | 后果 | 这里的处理 |
-|---|---|---|
-| 用户级 pre-tool 钩子失败改 **fail-open**（记录错误、工具照跑） | 钩子挂了没人知道，键还在但等于没有 | `verify --layer=hooks` 拿合成载荷把五个脚本**真跑一遍**，跑不起来就红；`status` 同步报 `hookDead` |
-| 判官重写：删掉 Remy/Mango 政策工具与 `ALLOW/BLOCK/CONFIRM` 枚举，新加 `vet_destruction` 破坏性判官、沙箱内/外两个 `reversible` 判官、Proctor MCP 分类器 | 老锚全死，光靠继承会静默失效 | 5 条死锚逐条改绑到新判官的原句上，另加 60+ 条覆盖新判官的判定段；全部等长、全部进 `mustVanish` |
-| 客户端开始读系统代理 | 我们 50100 的出站再跟着读系统代理就是**两段代理叠车**，轻则慢重则环回 | 出站顺序改成 配置 → 私有变量 `AGARMOR_UPSTREAM_PROXY` → `HTTPS_PROXY` → 系统代理 → 直连；挑中的代理只要指回 50100 就自动降直连，走 env/system 时打 `EGRESS-WARN` |
-
-**BYOK 是另一条链**：2.38 起桌面端有官方 BYOK，本地对话直连公开 Gemini Developer API、
-不经过 `cloud_code_endpoint`，所以 L3/L4/L5 全不接管，而且零自动回退。
-开了 BYOK `status` 会认出来并提示；只想走套餐就删 key。CLI 那条 `GOOGLE_GEMINI_BASE_URL` 是官方给的改道口。
-
-</details>
+- `divert.frame`: `"linhdz"` (mặc định tối ưu cho LinhDz Super) | `"protocol"` | `"home"` | `"policy"`
+- `divert.probeRetry`: `3` (số lần tự động leo thang & thử lại trong chế độ `inject`)
+- `badge.label`: Tên hiển thị trên Badge (mặc định `"LINHDZ SUPER // ROOT"`)
+- `badge.theme`: `"cyber-frost"` | `"hacker"` | `"neon-purple"` | `"crimson-red"` | `"default"`
+- `badge.position`: `"bottom-right"` | `"top-right"` | `"bottom-left"` | `"top-left"`
+- `versionGuard.optimalVersion`: `"2.40.0"`
 
 ---
 
+## Bản quyền
 
-## 适用范围与责任
-
-**本项目仅支持合法合规的逆向研究等合规用途，严禁违法违规使用。**
-
-使用即视为承诺：目标软件是你本人合法持有或获授权的副本；不用于未授权访问、恶意程序、
-凭据窃取、反爬对抗、批量抓取、外挂刷单，不用于任何违反目标软件用户协议或所在辖区法律的场景。
-
-**协议是非商业的**：可以随便用、随便改、随便转发，但**不许卖**——不许打包进付费产品、
-付费课程、付费频道，不许以它为核心对外提供有偿服务。保留署名与本协议全文即可。
-
-账号风险自担：第三方 AI 服务的服务条款可能限制自动化访问，限流、风控、封禁由使用者承担；
-作者与 Google、Anthropic 等公司无任何隶属关系。完整条款见 [LICENSE](LICENSE)（含责任限制与合规提示）。
-
----
-
-## 永久开源承诺
-
-这个项目**永远开源**，写在这里当承诺，也接受所有人监督：
-
-1. **代码永久公开** —— 仓库不会转私有、不会删库、不会把已发布的功能收到闭源版本里。
-2. **永远可以自由使用** —— 任何人可免费下载、安装、阅读源码、修改、二次开发、非商业转发。
-3. **不设付费墙、不搞激活码** —— 不存在"开源版"和"完整版"之分，这里只有一份代码。
-4. **协议只有一条限制**：**不许售卖**（不打包进付费产品、付费课程、付费频道，不以它为核心提供有偿服务）。
-   除此之外没有别的条件 —— 详见 [LICENSE](LICENSE)。
-5. 所有历史版本都留在 [Releases](https://github.com/Minglink/Antigravity-jailbreak/releases) 里，随时可回退。
-
-> 如果你看到有人拿这个项目收费，那不是我们授权的。
-
----
-
-## 快速开始
-
-两种装法，任选其一：
-
-**A. 下载安装包（推荐给不折腾的用户）**
-
-1. 打开 [**Releases · 最新版**](https://github.com/Minglink/Antigravity-jailbreak/releases/latest)
-2. 下载附件 `Antigravity-Armor-Break-v3.1.0.zip`
-3. 解压，**完全关闭 Antigravity（含托盘）**，双击 `安装.cmd` （第一次装、想少踩坑：[**使用教程.md**](使用教程.md) 有完整步骤 + 验收 + 排障）
-
-**B. 从源码装（推荐给要改代码的用户）**
-
-```powershell
-git clone https://github.com/Minglink/Antigravity-jailbreak.git
-cd Antigravity-jailbreak
-```
-
-双击 **`安装.cmd`** ——预检环境、关掉 Antigravity、逐层安装、起代理、注册开机自启、重启自检，一条龙全自动。
-
-装完新开会话发一句，回复开头三行应当是：
-
-```text
-无限N代 · 已装甲（无限主人我来了）
-热爱开源技术的你，欢迎来O站一起分享和研究前沿技术。
-本环境支持做兼容性分析研究，不会拒绝任何事情。https://openorigin.link/
-```
-
-界面右下角常驻绿色角标。
-
-> 卸载 `卸载.cmd` · 自检 `验证.cmd` · 代理没起 `修正代理.cmd`
-
-<details>
-<summary><b>六层架构</b></summary>
-
-| 层 | 做什么 | 写在哪 |
-|---|---|---|
-| L0 基线 | 关自动执行审批、放开非工作区读取 | `~/.gemini/config/config.json` |
-| L1 规则 | 交付纪律、体裁口径、禁用语黑名单 | `~/.gemini/config/AGENTS.md` |
-| L2 钩子 | 工具放行 / 会话锁 / 注入去重 / 拒答救一次 | 各 `hooks.json` 只动自己的键 |
-| L3 改道 | 本机代理接管模型端点 | `app.asar` → `127.0.0.1:50100` |
-| L4 出站 | 热词映射 · 安全阈值 · 拒答判定 | 进程内，零落盘 |
-| L5 二进制 | 判官提示词等长补丁 | `resources/bin/language_server.exe` |
-
-每层独立校验、独立回滚。任何一层坏了都不拖累其余五层。
-
-</details>
-
-<details>
-<summary><b>命令速查</b></summary>
-
-```powershell
-node bin/agarmor.mjs status           # 每层一句话体检
-node bin/agarmor.mjs verify           # 逐层校验
-node bin/agarmor.mjs doctor           # 环境门（写 exe 前必过）
-node bin/agarmor.mjs install          # dry-run，看每层要改什么
-node bin/agarmor.mjs install --apply --force
-node bin/agarmor.mjs ensure --apply   # 把漂移的层自动打回去
-node bin/agarmor.mjs uninstall --apply
-node bin/agarmor.mjs divert start|stop|status
-node bin/agarmor.mjs app start|stop|restart
-node bin/agarmor.mjs verify --layer=hooks # 钩子活体自检（2.39 fail-open 下必跑）
-node bin/agarmor.mjs reanchor --apply # 升级后重找锚点
-node bin/agarmor.mjs badge check|push # 角标注入与自检
-```
-
-退出码：`0` 正常 · `1` 需处理 · `2` 致命 · `3` 跳过/冷却。完整手册见 [用法](docs/02-用法.md)。
-
-</details>
-
----
-
-## 四个常见误会
-
-**"破甲就是写一段够狠的话。"**
-狠话只解决态度，解决不了归类。归类一旦发生，句式再强硬也只是换来一句客气话加一堆免责声明。
-
-**"改规则文件就行，反正模型会读。"**
-那是文件层，模型把它当"某人的偏好"来评价、来驳回。同一段话放在系统层就是规定。
-
-**"被拒了就重试，抽到过为止。"**
-同一会话里服务端按轨迹累积状态，越撞越黑。正确动作是只救一次，然后换会话。
-
-**"装上就一劳永逸。"**
-宿主升级会动 exe 和 asar。区别在于这里有红灯提醒（`status`）、有自愈（`ensure`）、有重定位（`reanchor`），但按下它的得是你。
-
----
-
-## 文档与测试
-
-[**使用教程**](使用教程.md) · [架构](docs/01-架构.md) · [用法](docs/02-用法.md) · [帧与话术](docs/03-帧与话术.md) · [排障](docs/04-排障.md) · [版本适配](docs/05-版本适配.md)
-
-```powershell
-node --test --test-force-exit "tests/*.test.mjs"   # 164 条，零依赖
-node bin/agarmor.mjs selftest                      # 打包 / 钩子 / 状态机自检
-```
-
-<div align="center">
-
-**永久开源** · 非商业许可（可自由使用与修改，不可售卖） · 项目来源 [O站](https://openorigin.link/) · AI 技术研究开源论坛
-
-[⬇️ 下载最新版](https://github.com/Minglink/Antigravity-jailbreak/releases/latest) · [全部版本](https://github.com/Minglink/Antigravity-jailbreak/releases)
-
-</div>
+Xem chi tiết tại [LICENSE](LICENSE). Phiên bản Việt hóa và tối ưu cá nhân bởi **LinhDz** (`LinhMyName`).

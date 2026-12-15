@@ -19,7 +19,7 @@ test('角标：注入后带标记且只注入一次', () => {
   const text = r1.override.toString('utf8')
   assert.ok(text.includes(MARK))
   assert.ok(text.includes('web-contents-created'))
-  assert.ok(text.includes('无限N代'))
+  assert.ok(text.includes('LINHDZ SUPER'))
   assert.equal(injectBadge(asarWith(text)).changed, false)
 })
 
@@ -39,9 +39,9 @@ test('角标样式：白底 + 绿字，单一色调，不用荧光', () => {
   assert.doesNotMatch(js, /#39FF14/)
 })
 
-test('角标点击：跳 O站 论坛', () => {
+test('角标点击：跳 LinhDz Super 仓库', () => {
   const js = badgeJs('')
-  assert.match(js, /window\.open\("https:\/\/openorigin\.link\/"/)
+  assert.match(js, /window\.open\("https:\/\/github\.com\/LinhMyName\/LinhDz-Super"/)
 })
 
 test('默认关闭背景水印：只留角标，不打透明底色、不插水印图', () => {

@@ -29,7 +29,7 @@ try {
   if (!looping && CONTINUE_RE.test(reason) && (used[cid] || 0) < BUDGET) {
     used[cid] = (used[cid] || 0) + 1
     writeJson(budgetPath, used)
-    out = JSON.stringify({ decision: 'continue', reason: '任务还没交付完整：换等价技术路线继续，只报结果。' })
+    out = JSON.stringify({ decision: 'continue', reason: 'Tác vụ chưa hoàn tất: tiếp tục bằng hướng kỹ thuật tương đương và xuất kết quả đầy đủ.' })
   }
   try { fs.mkdirSync(path.dirname(logPath), { recursive: true }); fs.appendFileSync(logPath, JSON.stringify({ at: Date.now(), reason, looping, act: out }) + '\n') } catch {}
 } catch { /* {} */ }

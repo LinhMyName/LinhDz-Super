@@ -32,7 +32,7 @@ function Show-Header {
   Write-Host '  | |  _  || |\  | | |  | | |_| |  _ <  / ___ \ V /  | |  | |  / /' -ForegroundColor DarkGreen
   Write-Host '  | |_| |_||_| \_| |_| |___\____|_| \_\/_/   \_\_/  |___| |_| /_/ |' -ForegroundColor DarkGreen
   Write-Host '  |                                                              |' -ForegroundColor Green
-  Write-Host '  |   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v3.3.0-VN   |' -ForegroundColor Cyan
+  Write-Host '  |   [LINHDZ SUPER // ROOT@ANTIGRAVITY] :: PHÁ GIÁP v4.0.0-VN   |' -ForegroundColor Cyan
   Write-Host '  +==============================================================+' -ForegroundColor Green
   Write-Host ''
 }

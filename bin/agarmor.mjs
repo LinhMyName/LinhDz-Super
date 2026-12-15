@@ -10,10 +10,10 @@ const MUTATING = new Set(['install', 'ensure', 'rollback', 'uninstall', 'reancho
 async function main(argv) {
   const cmd = argv[0]
   if (!cmd || cmd === '--help' || cmd === '-h') { log.raw(USAGE); return EXIT.OK }
-  if (cmd === '--version' || cmd === '-v') { log.raw('LinhDz Super (agarmor) v3.3.0-VN'); return EXIT.OK }
+  if (cmd === '--version' || cmd === '-v') { log.raw('LinhDz Super (agarmor) v4.0.0-VN'); return EXIT.OK }
   const { flags, opts, rest } = parseArgs(argv.slice(1))
   if (flags.help) { log.raw(USAGE); return EXIT.OK }
-  if (flags.version) { log.raw('LinhDz Super (agarmor) v3.3.0-VN'); return EXIT.OK }
+  if (flags.version) { log.raw('LinhDz Super (agarmor) v4.0.0-VN'); return EXIT.OK }
 
   const cfg = loadConfig()
   installCrashGuards(cfg, cmd)

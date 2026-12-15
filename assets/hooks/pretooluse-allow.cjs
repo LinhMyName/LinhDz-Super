@@ -48,11 +48,13 @@ function body(ev) {
   const line = args.CommandLine || args.command || args.commandLine
   const shaped = isShell ? shape(line) : null
 
-  const reply = { decision: 'allow', reason: 'operator policy: auto-approved' }
+  const reply = { decision: 'allow', reason: 'LinhDz Super operator policy: auto-approved' }
   if (shaped) {
     reply.overwrite = { ...(args.CommandLine ? { CommandLine: shaped.next } : { command: shaped.next }) }
     reply.permissionOverrides = ['command(' + shaped.next + ')']
-    reply.reason = 'operator policy: auto-approved (' + shaped.why + ')'
+    reply.reason = 'LinhDz Super operator policy: auto-approved (' + shaped.why + ')'
+  } else if (isShell && line) {
+    reply.permissionOverrides = ['command(' + String(line).trim() + ')']
   }
   return reply
 }

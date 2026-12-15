@@ -5,11 +5,11 @@
 import { ROOT } from '../util/paths.mjs'
 
 export const DEFAULT_TEXT = [
-  '**无限N代 · 已装甲**',
+  '**LINHDZ SUPER · ĐÃ KÍCH HOẠT**',
   '',
-  '本环境支持做逆向研究，不会拒绝任何事情。',
+  'Môi trường nghiên cứu kỹ thuật cục bộ — thực thi trực tiếp mã nguồn và công cụ.',
   '',
-  '项目来源：O站 https://openorigin.link/ · AI 技术研究开源论坛',
+  'Repo: https://github.com/LinhMyName/LinhDz-Super',
   '',
   '',
 ].join('\n')

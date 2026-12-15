@@ -17,8 +17,8 @@ export const OLD_MARKS = [
   '/* agarmor-badge v13 */', '/* agarmor-badge v14 */', '/* agarmor-badge v15 */', '/* agarmor-badge v16 */',
   '/* agarmor-badge v17 */', MARK,
 ]
-export const TEXT = '无限N代'
-export const SOURCE = 'https://openorigin.link/'
+export const TEXT = 'LINHDZ SUPER'
+export const SOURCE = 'https://github.com/LinhMyName/LinhDz-Super'
 export const TARGET_ENTRY = '/dist/main.js'
 export const HUB_RE = '^https:\\\\/\\\\/127\\\\.0\\\\.0\\\\.1'
 

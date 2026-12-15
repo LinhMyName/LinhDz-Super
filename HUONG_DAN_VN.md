@@ -1,6 +1,6 @@
-# LINHDZ SUPER // ANTIGRAVITY ARMOR-BREAK (v3.3.0-VN)
+# LINHDZ SUPER // ANTIGRAVITY ARMOR-BREAK (v4.0.0-VN)
 
-Bộ công cụ tối ưu & mở khóa toàn diện phiên bản **LinhDz Super v3.3.0-VN**, tích hợp **Badge kéo thả tự do không vướng mắt**, **Cyber-Frost Web Dashboard (HTTP + SSE)**, **Tự động phát hiện & hạ cấp phiên bản Antigravity tối ưu (Version Guard)** và cơ chế **Chống Từ Chối đa tầng cho Tiếng Việt**.
+Bộ công cụ tối ưu & mở khóa toàn diện phiên bản **LinhDz Super v4.0.0-VN**, tích hợp **131/131 Binary Anchors (v2.40.0)**, **Badge kéo thả tự do**, **Cyber-Frost Web Dashboard (HTTP + SSE)**, **Version Guard tự hạ cấp** và **Retry 3 tầng cho Tiếng Việt**.
 
 ## Điểm mới ở v3.3.0-VN
 
