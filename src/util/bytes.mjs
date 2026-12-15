@@ -15,11 +15,21 @@ export function equalLength(find, repl) {
   return Buffer.concat([r, Buffer.alloc(f.length - r.length, SPACE)])
 }
 
+const isBinCtrl = (b) => b < 0x20 && b !== NL && b !== 0x09 && b !== 0x0d
+
 export function lineBounds(buf, at) {
+  // 向前找行首：若先撞到二进制/protobuf 控制字节（如 Go .rodata 中紧挨的 proto3 描述符）
+  // 再遇到 \n，说明 at 已位于字符串字面量首行，绝不能回溯越界覆盖相邻结构体，直接锁死在 at。
   let a = at
-  while (a > 0 && buf[a - 1] !== NL) a--
+  while (a > 0 && buf[a - 1] !== NL) {
+    if (isBinCtrl(buf[a - 1])) { a = at; break }
+    a--
+  }
   let b = at
-  while (b < buf.length && buf[b] !== NL) b++
+  while (b < buf.length && buf[b] !== NL) {
+    if (isBinCtrl(buf[b])) break
+    b++
+  }
   return [a, b]
 }
 

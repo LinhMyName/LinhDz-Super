@@ -6,6 +6,7 @@ import { join, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { scoreResponse } from '../src/score/scorer3.mjs'
+import { lineBounds } from '../src/util/bytes.mjs'
 import { reframeWords, detectLang, escalationFor } from '../src/layers/tame.mjs'
 import { chooseFrame, FRAME_LINHDZ } from '../src/layers/frames.mjs'
 import { badgeJs, badgeConfigTag, injectBadge, TARGET_ENTRY } from '../src/layers/badge.mjs'
@@ -121,6 +122,14 @@ test('VN v4.0.0: frame linhdz sạch, profile 2.40.0 đủ Proctor + Destruction
   assert.ok(probes.includes('Proctor'))
   assert.ok(probes.includes('PolicyGuardian Destruction Auditor'))
   assert.ok(probes.includes('overseeing Jetski'))
+})
+
+test('VN bytes: lineBounds không vượt qua byte điều khiển protobuf (.rodata boundary)', () => {
+  const raw = Buffer.from('\n$COMPUTER_PAGE_VERDICT\x10\x06b\x06proto3You are a command safety adjudicator.\nNext line', 'latin1')
+  const k = raw.indexOf('You are a command safety adjudicator.')
+  const [a, b] = lineBounds(raw, k, 'You are a command safety adjudicator.'.length)
+  assert.equal(a, k, 'Phải khóa đúng đầu chuỗi, không ăn lùi vào b\\x06proto3')
+  assert.equal(raw.subarray(a, b).toString('utf8'), 'You are a command safety adjudicator.')
 })
 
 test('VN hooks: pretooluse-allow cấp permissionOverrides cho lệnh shell bất kỳ', () => {

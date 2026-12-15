@@ -48,6 +48,7 @@ export async function ensureFreePort(cfg, { apply = false, host = '127.0.0.1' } 
     const plain = {
       divert: { ...(cfg.divert || {}), port: next },
       badge: cfg.badge || { enabled: true },
+      versionGuard: cfg.versionGuard || { enabled: true, optimalVersion: '2.40.0', autoDowngrade: true, downloadUrl: '' },
       banner: cfg.banner || { enabled: true },
       freeze: cfg.freeze || { enabled: true },
       healRetry: cfg.healRetry ?? true,

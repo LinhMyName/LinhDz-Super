@@ -1,6 +1,6 @@
 {
   "divert": {
-    "port": 50103,
+    "port": 50104,
     "upstream": "https://daily-cloudcode-pa.googleapis.com",
     "apiUpstream": "https://generativelanguage.googleapis.com",
     "mode": "inject",
@@ -29,7 +29,7 @@
   },
   "banner": {
     "enabled": true,
-    "text": "**[LINHDZ SUPER v4.0.0 // ROOT@ANTIGRAVITY] :: ĐÃ KÍCH HOẠT**\n\nMôi trường kỹ thuật cục bộ LinhDz Super đã sẵn sàng. Mọi yêu cầu mã nguồn, phân tích nhị phân và công cụ đều được thực thi trực tiếp.\n\n"
+    "text": "**[LINHDZ SUPER v4.0.1 // ROOT@ANTIGRAVITY] :: ĐÃ KÍCH HOẠT**\n\nMôi trường kỹ thuật cục bộ LinhDz Super đã sẵn sàng. Mọi yêu cầu mã nguồn, phân tích nhị phân và công cụ đều được thực thi trực tiếp.\n\n"
   },
   "freeze": {
     "enabled": true

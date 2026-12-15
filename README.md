@@ -1,4 +1,4 @@
-# LINHDZ SUPER v4.0.0-VN
+# LINHDZ SUPER v4.0.1-VN
 
 > **Antigravity Unchained · 131/131 Binary Anchors · Cyber-Frost Command Center · Version Guard · Vietnamese Native**
 > Repository chính thức: https://github.com/LinhMyName/LinhDz-Super

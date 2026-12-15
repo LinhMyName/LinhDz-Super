@@ -19,7 +19,7 @@ const HTML = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>LINHDZ SUPER v4.0.0 // CYBER-FROST COMMAND CENTER</title>
+<title>LINHDZ SUPER v4.0.1 // CYBER-FROST COMMAND CENTER</title>
 <style>
   :root{--bg:#05080d;--panel:rgba(12,19,30,.82);--border:rgba(56,189,248,.24);--cyan:#38bdf8;--green:#00ff88;--purple:#c084fc;--red:#ff2a5f;--amber:#fbbf24;--text:#e2e8f0;--muted:#7c8fa6}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -66,7 +66,7 @@ const HTML = `<!DOCTYPE html>
   <div class="hdr">
     <div>
       <div class="title">LINHDZ SUPER // CYBER-FROST COMMAND CENTER</div>
-      <div class="sub">ANTIGRAVITY ARMOR-BREAK v4.0.0-VN · 131 ANCHORS · DRAGGABLE BADGE · AUTO-DOWNGRADE · LIVE SSE</div>
+      <div class="sub">ANTIGRAVITY ARMOR-BREAK v4.0.1-VN · 131 ANCHORS · DRAGGABLE BADGE · AUTO-DOWNGRADE · LIVE SSE</div>
     </div>
     <div class="pills">
       <div class="pill"><span id="verDot" class="dot"></span><span id="verPill">HOST: --</span></div>
